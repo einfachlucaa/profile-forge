@@ -6,7 +6,7 @@ import type { ProfileConfig, SectionName, StackItem } from './config/schema.js';
 import type { ProfileData } from './github/types.js';
 import { resolveTheme, type Theme } from './render/themes.js';
 import type { RenderContext } from './render/svg.js';
-import { resolveBrandIcon, type BrandIcon } from './render/icons.js';
+import { resolveBrandIcon, colorLogo, type BrandIcon } from './render/icons.js';
 import { renderHero } from './render/cards/hero.js';
 import { renderHeading } from './render/cards/heading.js';
 import { renderStats } from './render/cards/stats.js';
@@ -17,6 +17,7 @@ import { renderTile, renderPill, tileSize } from './render/cards/tile.js';
 import { renderTerminal, type TerminalEntry } from './render/cards/terminal.js';
 import { renderDivider } from './render/cards/divider.js';
 import { renderFocus } from './render/cards/focus.js';
+import { renderGroupLabel } from './render/cards/label.js';
 import { TEMPLATES, type TemplateDefinition } from './templates/index.js';
 import { img, link, center, blocks } from './templates/markdown.js';
 import { escapeHtml, safeUrl, slugify } from './util/xml.js';
@@ -40,10 +41,11 @@ interface StackEntry {
   url?: string;
 }
 
-function resolveStackItem(item: StackItem): StackEntry {
+function resolveStackItem(item: StackItem, logos: 'color' | 'mono', theme: Theme): StackEntry {
   const spec = typeof item === 'string' ? { icon: item } : item;
   const icon = resolveBrandIcon(spec.icon);
   if (spec.color) icon.color = spec.color;
+  else if (logos === 'color') icon.image = colorLogo(spec.icon, theme.appearance === 'dark');
   return {
     key: slugify(spec.icon),
     icon,
@@ -97,6 +99,7 @@ export function generate(config: ProfileConfig, data: ProfileData): GeneratedOut
   const theme = resolveTheme(config.theme, config.colors, config.scene);
   const ctx: RenderContext = {
     theme,
+    font: config.font,
     animate: config.animations,
     radius: config.radius,
     seed: data.login,
@@ -161,24 +164,26 @@ export function generate(config: ProfileConfig, data: ProfileData): GeneratedOut
       const { width, height } = tileSize(size, labels);
       let index = 0;
       const groups = stack.groups.map((group) => {
-        const items = group.items.map(resolveStackItem).map((entry) => {
-          const i = index++;
-          if (stackStyle === 'pills') {
+        const items = group.items
+          .map((item) => resolveStackItem(item, stack.logos, theme))
+          .map((entry) => {
+            const i = index++;
+            if (stackStyle === 'pills') {
+              const src = asset(
+                `stack/${entry.key}.svg`,
+                renderPill(ctx, entry.icon, entry.label, { height: 34 }),
+              );
+              return link(entry.url, img(src, entry.label, { height: 34, title: entry.label }));
+            }
             const src = asset(
               `stack/${entry.key}.svg`,
-              renderPill(ctx, entry.icon, entry.label, { height: 34 }),
+              renderTile(ctx, entry.icon, entry.label, { size, labels, index: i }),
             );
-            return link(entry.url, img(src, entry.label, { height: 34, title: entry.label }));
-          }
-          const src = asset(
-            `stack/${entry.key}.svg`,
-            renderTile(ctx, entry.icon, entry.label, { size, labels, index: i }),
-          );
-          return link(entry.url, img(src, entry.label, { width, height, title: entry.label }));
-        });
+            return link(entry.url, img(src, entry.label, { width, height, title: entry.label }));
+          });
         const label =
           stack.groups.length > 1
-            ? `<sub><b>${escapeHtml(group.name.toUpperCase())}</b></sub><br/>\n`
+            ? `${img(asset(`stack/group-${slugify(group.name)}.svg`, renderGroupLabel(ctx, group.name)), group.name)}<br/>\n`
             : '';
         return center(`${label}${items.join('\n')}`);
       });

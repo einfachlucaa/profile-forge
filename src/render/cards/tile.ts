@@ -9,6 +9,13 @@ export function tileSize(size: number, labels: boolean): { width: number; height
 }
 
 function brandGlyph(icon: BrandIcon, x: number, y: number, size: number, color: string): string {
+  if (icon.image) {
+    // Nested image keeps the logo's own ids/styles isolated from the card.
+    // Full-color logos have no padding of their own, so draw them slightly larger.
+    const s = size * 1.1;
+    const o = (s - size) / 2;
+    return `<image href="${icon.image}" x="${(x - o).toFixed(1)}" y="${(y - o).toFixed(1)}" width="${s.toFixed(1)}" height="${s.toFixed(1)}" preserveAspectRatio="xMidYMid meet"/>`;
+  }
   if (icon.path) {
     return `<path transform="translate(${x} ${y}) scale(${(size / 24).toFixed(4)})" d="${icon.path}" fill="${color}"/>`;
   }

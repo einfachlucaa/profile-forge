@@ -15,6 +15,7 @@ await mkdir(new URL('themes/', out), { recursive: true });
 
 const base = {
   username: 'your-username',
+  font: 'orbitron',
   profile: {
     name: 'Your Name',
     title: 'Full-Stack Engineer · Open Source',
@@ -72,6 +73,7 @@ const banner = generate(
     username: 'einfachlucaa',
     theme: 'midnight',
     scene: 'nebula',
+    font: 'orbitron',
     sections: ['hero'],
     profile: {
       greeting: 'GitHub profile generator',

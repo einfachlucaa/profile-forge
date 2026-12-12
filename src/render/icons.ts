@@ -3,6 +3,9 @@
  * curated list of homepages so every tech-stack logo can link somewhere useful.
  */
 import * as simpleIcons from 'simple-icons';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 export interface BrandIcon {
   slug: string;
@@ -13,6 +16,8 @@ export interface BrandIcon {
   path?: string;
   /** Short text rendered when no path is available (e.g. "C#"). */
   monogram?: string;
+  /** Full-color official logo as an SVG data URI (devicon). Preferred when present. */
+  image?: string;
   url?: string;
 }
 
@@ -249,3 +254,92 @@ export const UI_ICONS = {
 } as const;
 
 export type UiIconName = keyof typeof UI_ICONS;
+
+/* ------------------------------------------------------------------------ */
+/* Full-color logos (devicon, MIT) — vendored by scripts/vendor-devicon.mjs */
+/* ------------------------------------------------------------------------ */
+
+interface DeviconIndex {
+  source: string;
+  icons: Record<string, { altnames: string[]; dark: boolean }>;
+}
+
+const DEVICON_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'icons', 'devicon');
+
+/** simple-icons slug / alias → devicon name, where they differ. */
+const DEVICON_ALIASES: Record<string, string> = {
+  openjdk: 'java',
+  nodedotjs: 'nodejs',
+  nextdotjs: 'nextjs',
+  apachemaven: 'maven',
+  css: 'css3',
+  intellijidea: 'intellij',
+  visualstudiocode: 'vscode',
+  'c#': 'csharp',
+  gnubash: 'bash',
+  vuedotjs: 'vuejs',
+  threedotjs: 'threejs',
+  discorddotjs: 'discordjs',
+  socketdotio: 'socketio',
+  dotnet: 'dot-net',
+  githubactions: 'githubactions',
+  amazonwebservices: 'amazonwebservices',
+  aws: 'amazonwebservices',
+  azure: 'azure',
+  microsoftazure: 'azure',
+  golang: 'go',
+  godotengine: 'godot',
+  unrealengine: 'unrealengine',
+  archlinux: 'archlinux',
+  tailwindcss: 'tailwindcss',
+  powershell: 'powershell',
+};
+
+let deviconIndex: DeviconIndex | null | undefined;
+let deviconLookup: Map<string, string> | undefined;
+const logoCache = new Map<string, string | null>();
+
+function loadDevicon(): { index: DeviconIndex; lookup: Map<string, string> } | null {
+  if (deviconIndex === undefined) {
+    try {
+      deviconIndex = JSON.parse(
+        readFileSync(join(DEVICON_DIR, 'index.json'), 'utf8'),
+      ) as DeviconIndex;
+      deviconLookup = new Map();
+      for (const [name, meta] of Object.entries(deviconIndex.icons)) {
+        deviconLookup.set(name, name);
+        for (const alt of meta.altnames) if (!deviconLookup.has(alt)) deviconLookup.set(alt, name);
+      }
+    } catch {
+      deviconIndex = null;
+    }
+  }
+  return deviconIndex && deviconLookup ? { index: deviconIndex, lookup: deviconLookup } : null;
+}
+
+/**
+ * Returns the full-color official logo for a key as a data URI, or undefined
+ * when none exists or it would be invisible on a dark background.
+ */
+export function colorLogo(key: string, darkBackground: boolean): string | undefined {
+  const db = loadDevicon();
+  if (!db) return undefined;
+  const raw = key.trim().toLowerCase();
+  const slug = normalizeIconKey(key);
+  const name =
+    db.lookup.get(raw) ??
+    db.lookup.get(DEVICON_ALIASES[raw] ?? '') ??
+    db.lookup.get(DEVICON_ALIASES[slug] ?? '') ??
+    db.lookup.get(slug);
+  if (!name) return undefined;
+  if (darkBackground && db.index.icons[name]?.dark) return undefined;
+  if (!logoCache.has(name)) {
+    try {
+      const svg = readFileSync(join(DEVICON_DIR, `${name}.svg`), 'utf8').trim();
+      logoCache.set(name, `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`);
+    } catch {
+      logoCache.set(name, null);
+    }
+  }
+  return logoCache.get(name) ?? undefined;
+}

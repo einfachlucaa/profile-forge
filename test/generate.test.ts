@@ -89,6 +89,40 @@ describe('generate', () => {
     expect(none).not.toContain('Followers');
   });
 
+  it('uses full-color logos and outlined display fonts', () => {
+    const config = parseConfig({
+      ...base,
+      font: 'orbitron',
+      stack: {
+        groups: [
+          { name: 'Lang', items: ['typescript', 'rust'] },
+          { name: 'Tools', items: ['docker'] },
+        ],
+      },
+    });
+    const out = generate(config, sampleProfile('octocat'));
+    expect(out.files.get('profile-forge/stack/typescript.svg')).toContain(
+      'data:image/svg+xml;base64,',
+    );
+    // rust's official logo is black: falls back to a brightened mono icon on dark themes
+    expect(out.files.get('profile-forge/stack/rust.svg')).not.toContain('data:image/svg+xml');
+    const label = out.files.get('profile-forge/stack/group-lang.svg')!;
+    expect(label).toContain('<path transform=');
+    expect(label).not.toContain('<text');
+    const mono = generate(
+      parseConfig({ ...config, stack: { ...config.stack, logos: 'mono' } }),
+      sampleProfile('octocat'),
+    );
+    expect(mono.files.get('profile-forge/stack/typescript.svg')).not.toContain(
+      'data:image/svg+xml',
+    );
+    const system = generate(
+      parseConfig({ ...base, font: 'system', stack: config.stack }),
+      sampleProfile('octocat'),
+    );
+    expect(system.files.get('profile-forge/stack/group-lang.svg')).toContain('<text');
+  });
+
   it('is deterministic', () => {
     const config = parseConfig(base);
     const a = generate(config, sampleProfile('octocat'));

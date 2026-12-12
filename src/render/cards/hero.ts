@@ -8,6 +8,7 @@ import { compactNumber, estimateTextWidth, fitText, wrapText } from '../../util/
 import { mix, withAlpha } from '../../util/color.js';
 import type { UiIconName } from '../icons.js';
 import { typingText } from './typing.js';
+import { outlineText } from '../fonts.js';
 
 export const HERO_WIDTH = 1200;
 export const HERO_HEIGHT = 380;
@@ -51,7 +52,11 @@ export function renderHero(ctx: RenderContext, config: ProfileConfig, data: Prof
   const name = p.name || data.name || data.login;
 
   let nameSize = 64;
-  while (nameSize > 34 && estimateTextWidth(name, nameSize) * 1.04 > textMaxW) nameSize -= 2;
+  const nameWidth = (size: number) =>
+    outlineText(name, ctx.font, size, -0.5)?.width ?? estimateTextWidth(name, size) * 1.04;
+  while (nameSize > 30 && nameWidth(nameSize) > textMaxW) nameSize -= 2;
+  const nameOutline = outlineText(name, ctx.font, nameSize, -0.5);
+  const nameBaseline = 112 + nameSize * 0.95;
 
   const tagline = p.tagline || data.bio;
   const taglineLines = tagline ? wrapText(tagline, 17, textMaxW, 2) : [];
@@ -76,7 +81,7 @@ export function renderHero(ctx: RenderContext, config: ProfileConfig, data: Prof
     scene.defs,
     `<clipPath id="${id}-clip"><rect width="${W}" height="${H}" rx="${radius}"/></clipPath>`,
     `<linearGradient id="${id}-shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${theme.bg}" stop-opacity=".88"/><stop offset=".55" stop-color="${theme.bg}" stop-opacity=".5"/><stop offset="1" stop-color="${theme.bg}" stop-opacity=".12"/></linearGradient>`,
-    `<linearGradient id="${id}-name" gradientUnits="userSpaceOnUse" x1="${textX}" y1="0" x2="${textX + 700}" y2="0" spreadMethod="reflect"><stop offset="0" stop-color="${mix(theme.text, '#ffffff', 0.3)}"/><stop offset=".45" stop-color="${theme.accent}"/><stop offset="1" stop-color="${theme.accent2}"/>${shimmer}</linearGradient>`,
+    `<linearGradient id="${id}-name" gradientUnits="userSpaceOnUse" x1="${nameOutline ? 0 : textX}" y1="0" x2="${(nameOutline ? 0 : textX) + Math.max(240, nameWidth(nameSize) * 1.25)}" y2="0" spreadMethod="reflect"><stop offset="0" stop-color="${mix(theme.text, '#ffffff', 0.3)}"/><stop offset=".45" stop-color="${theme.accent}"/><stop offset="1" stop-color="${theme.accent2}"/>${shimmer}</linearGradient>`,
     `<linearGradient id="${id}-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${theme.accent}"/><stop offset=".5" stop-color="${theme.accent2}"/><stop offset="1" stop-color="${theme.accent3}"/></linearGradient>`,
     `<linearGradient id="${id}-edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${theme.accent}" stop-opacity=".7"/><stop offset=".5" stop-color="${theme.border}" stop-opacity=".6"/><stop offset="1" stop-color="${theme.accent2}" stop-opacity=".6"/></linearGradient>`,
     hasAvatar ? `<clipPath id="${id}-av"><circle cx="160" cy="190" r="86"/></clipPath>` : '',
@@ -88,7 +93,9 @@ export function renderHero(ctx: RenderContext, config: ProfileConfig, data: Prof
     : '';
 
   const greeting = `<text class="mono ${id}-in"${delay(animate, 0.1)} x="${textX}" y="112" font-size="17" fill="${theme.accent}" letter-spacing=".5">${escapeXml(p.greeting)}</text>`;
-  const nameEl = `<text class="sans ${id}-in"${delay(animate, 0.2)} x="${textX - 2}" y="${112 + nameSize * 0.95}" font-size="${nameSize}" font-weight="800" fill="url(#${id}-name)" letter-spacing="-1">${escapeXml(name)}</text>`;
+  const nameEl = nameOutline
+    ? `<g class="${id}-in"${delay(animate, 0.2)}><g transform="translate(${textX - 2} ${nameBaseline.toFixed(1)})"><path d="${nameOutline.d}" fill="url(#${id}-name)"/></g></g>`
+    : `<text class="sans ${id}-in"${delay(animate, 0.2)} x="${textX - 2}" y="${nameBaseline.toFixed(1)}" font-size="${nameSize}" font-weight="800" fill="url(#${id}-name)" letter-spacing="-1">${escapeXml(name)}</text>`;
   const titleEl = p.title
     ? `<text class="sans ${id}-in"${delay(animate, 0.3)} x="${textX}" y="222" font-size="23" font-weight="600" fill="${theme.text}">${escapeXml(fitText(p.title, 23, textMaxW))}</text>`
     : '';

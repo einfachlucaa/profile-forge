@@ -8,6 +8,7 @@
 import { z } from 'zod';
 import { THEME_NAMES, type ThemeName } from '../render/themes.js';
 import { SCENE_NAMES } from '../render/scenes/index.js';
+import { FONT_NAMES } from '../render/fonts.js';
 import { isHexColor } from '../util/xml.js';
 
 export const TEMPLATE_NAMES = ['aurora', 'terminal', 'minimal', 'showcase'] as const;
@@ -115,6 +116,10 @@ export const configSchema = z
       .partial()
       .strict()
       .default({}),
+    font: z
+      .enum(FONT_NAMES)
+      .default('space-grotesk')
+      .describe('Display font for the banner name, section headings and stack group labels'),
     animations: z.boolean().default(true),
     radius: z.number().int().min(0).max(32).default(18),
     output: z
@@ -164,6 +169,12 @@ export const configSchema = z
           .enum(['tiles', 'icons', 'pills'])
           .optional()
           .describe('Defaults to the style preferred by the chosen template'),
+        logos: z
+          .enum(['color', 'mono'])
+          .default('color')
+          .describe(
+            'color = official full-color logos where available, mono = single-color brand icons',
+          ),
         size: z.number().int().min(32).max(96).default(56),
         labels: z.boolean().default(true),
         groups: z
@@ -179,7 +190,7 @@ export const configSchema = z
           .default([]),
       })
       .strict()
-      .default({ title: 'Tech Stack', size: 56, labels: true, groups: [] }),
+      .default({ title: 'Tech Stack', logos: 'color', size: 56, labels: true, groups: [] }),
 
     stats: z
       .object({

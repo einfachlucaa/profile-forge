@@ -1,6 +1,7 @@
 import type { Theme } from './themes.js';
 import { escapeXml } from '../util/xml.js';
 import { UI_ICONS, type UiIconName } from './icons.js';
+import type { FontName } from './fonts.js';
 
 export const FONT_SANS =
   "-apple-system,BlinkMacSystemFont,'Segoe UI',Ubuntu,'Helvetica Neue',Helvetica,Arial,sans-serif";
@@ -9,6 +10,8 @@ export const FONT_MONO =
 
 export interface RenderContext {
   theme: Theme;
+  /** Display font for headlines (outlined to paths). */
+  font: FontName;
   animate: boolean;
   radius: number;
   seed: string;

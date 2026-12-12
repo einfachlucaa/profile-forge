@@ -2,6 +2,7 @@ import { svgDocument, cardFrame, type RenderContext } from '../svg.js';
 import { escapeXml } from '../../util/xml.js';
 import { estimateTextWidth } from '../../util/format.js';
 import { withAlpha } from '../../util/color.js';
+import { outlineText } from '../fonts.js';
 
 export const HEADING_WIDTH = 1200;
 export const HEADING_HEIGHT = 64;
@@ -19,7 +20,8 @@ export function renderHeading(ctx: RenderContext, title: string, index: number):
   const frame = cardFrame({ ...ctx, radius: Math.min(ctx.radius, 16) }, W, H, id);
   const num = String(index).padStart(2, '0');
   const titleX = 96;
-  const titleW = estimateTextWidth(title, 26) * 1.05 + 8;
+  const outlined = outlineText(title, ctx.font, 25, 0.3);
+  const titleW = (outlined?.width ?? estimateTextWidth(title, 26) * 1.05) + 8;
   const lineStart = titleX + titleW + 24;
   const lineEnd = W - 40;
 
@@ -38,7 +40,9 @@ export function renderHeading(ctx: RenderContext, title: string, index: number):
     frame.background,
     `<rect x="18" y="14" width="56" height="36" rx="10" fill="${withAlpha(theme.accent, 0.14)}" stroke="${withAlpha(theme.accent, 0.45)}"/>`,
     `<text class="mono" x="46" y="38" font-size="17" font-weight="700" fill="${theme.accent}" text-anchor="middle">${num}</text>`,
-    `<text class="sans" x="${titleX}" y="${H / 2 + 9}" font-size="26" font-weight="800" fill="url(#${id}-txt)"${animate ? ` clip-path="url(#${id}-rev)"` : ''}>${escapeXml(title)}</text>`,
+    outlined
+      ? `<g${animate ? ` clip-path="url(#${id}-rev)"` : ''}><g transform="translate(${titleX} ${H / 2 + 9})"><path d="${outlined.d}" fill="url(#${id}-txt)"/></g></g>`
+      : `<text class="sans" x="${titleX}" y="${H / 2 + 9}" font-size="26" font-weight="800" fill="url(#${id}-txt)"${animate ? ` clip-path="url(#${id}-rev)"` : ''}>${escapeXml(title)}</text>`,
     lineLen > 40
       ? `<line class="${id}-line" x1="${lineStart}" y1="${H / 2}" x2="${lineEnd}" y2="${H / 2}" stroke="url(#${id}-line)" stroke-width="2" stroke-linecap="round"/><circle class="${id}-dot" cx="${lineEnd + 12}" cy="${H / 2}" r="4" fill="${theme.accent2}"/>`
       : '',

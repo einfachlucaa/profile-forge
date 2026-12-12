@@ -10,18 +10,19 @@ profile-forge is configured through a single YAML file, `profile.config.yml`, in
 
 ## Top level
 
-| Key             | Type                                              | Default          | Description                                                                                                                          |
-| :-------------- | :------------------------------------------------ | :--------------- | :----------------------------------------------------------------------------------------------------------------------------------- |
-| `username`      | string                                            | **required**     | Your GitHub login.                                                                                                                   |
-| `template`      | `aurora` \| `terminal` \| `minimal` \| `showcase` | `aurora`         | Layout. See [templates](templates.md).                                                                                               |
-| `theme`         | theme name                                        | `midnight`       | Palette + default scene. See [themes](themes.md).                                                                                    |
-| `scene`         | scene name                                        | theme default    | Override the animated background of the banner.                                                                                      |
-| `colors`        | object                                            | `{}`             | Override single theme colors (`bg`, `bgAlt`, `surface`, `border`, `text`, `muted`, `accent`, `accent2`, `accent3`). Hex values only. |
-| `animations`    | boolean                                           | `true`           | Disable to render static images. Animations always respect `prefers-reduced-motion`.                                                 |
-| `radius`        | 0-32                                              | `18`             | Corner radius of all cards.                                                                                                          |
-| `output.readme` | path                                              | `README.md`      | Where the README is written. Must stay inside the repository.                                                                        |
-| `output.assets` | path                                              | `profile-forge`  | Folder for generated SVGs. Stale SVGs in this folder are removed automatically.                                                      |
-| `sections`      | list                                              | template default | Order and selection of sections (see below).                                                                                         |
+| Key             | Type                                                                                 | Default          | Description                                                                                                                                             |
+| :-------------- | :----------------------------------------------------------------------------------- | :--------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `username`      | string                                                                               | **required**     | Your GitHub login.                                                                                                                                      |
+| `template`      | `aurora` \| `terminal` \| `minimal` \| `showcase`                                    | `aurora`         | Layout. See [templates](templates.md).                                                                                                                  |
+| `theme`         | theme name                                                                           | `midnight`       | Palette + default scene. See [themes](themes.md).                                                                                                       |
+| `scene`         | scene name                                                                           | theme default    | Override the animated background of the banner.                                                                                                         |
+| `colors`        | object                                                                               | `{}`             | Override single theme colors (`bg`, `bgAlt`, `surface`, `border`, `text`, `muted`, `accent`, `accent2`, `accent3`). Hex values only.                    |
+| `font`          | `system` \| `orbitron` \| `space-grotesk` \| `chakra-petch` \| `unbounded` \| `sora` | `space-grotesk`  | Display font for the banner name, section headings and stack group labels. Text is converted to vector outlines, so it looks identical on every device. |
+| `animations`    | boolean                                                                              | `true`           | Disable to render static images. Animations always respect `prefers-reduced-motion`.                                                                    |
+| `radius`        | 0-32                                                                                 | `18`             | Corner radius of all cards.                                                                                                                             |
+| `output.readme` | path                                                                                 | `README.md`      | Where the README is written. Must stay inside the repository.                                                                                           |
+| `output.assets` | path                                                                                 | `profile-forge`  | Folder for generated SVGs. Stale SVGs in this folder are removed automatically.                                                                         |
+| `sections`      | list                                                                                 | template default | Order and selection of sections (see below).                                                                                                            |
 
 ## `profile` (banner)
 
@@ -62,7 +63,8 @@ stack:
         - { icon: My Engine, color: '#ff8800' } # unknown → monogram tile
 ```
 
-- Icons come from [simple-icons](https://simpleicons.org). Use the slug shown on the website (e.g. `nodedotjs`, `nextdotjs`, `apachemaven`).
+- With `logos: color` (default) the official full-color logos from [devicon](https://devicon.dev) are used where available (650+). Logos that would be invisible on dark themes (e.g. black ones) automatically fall back to a brightened single-color icon.
+- Single-color icons come from [simple-icons](https://simpleicons.org). Use the slug shown on the website (e.g. `nodedotjs`, `nextdotjs`, `apachemaven`).
 - Friendly aliases work too: `java`, `node`, `next`, `vue`, `maven`, `bash`, `c++`, `postgres`, `k8s`, `discord.js`, `gsap`, ...
 - Brands that are not part of simple-icons (C#, VS Code, AWS, Azure, Minecraft, ...) are rendered as clean monogram tiles.
 - Every logo links to the official homepage when known. Override with `url`.

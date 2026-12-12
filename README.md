@@ -128,7 +128,7 @@ Section order is fully configurable. See **[docs/templates.md](docs/templates.md
 </p>
 <p align="center">
   <img src="docs/previews/stack/typescript.svg" alt="TypeScript" />
-  <img src="docs/previews/stack/rust.svg" alt="Rust" />
+  <img src="docs/previews/stack/python.svg" alt="Python" />
   <img src="docs/previews/stack/go.svg" alt="Go" />
   <img src="docs/previews/stack/react.svg" alt="React" />
   <img src="docs/previews/stack/docker.svg" alt="Docker" />
@@ -210,7 +210,8 @@ profile.config.yml ──► validate (zod) ──► fetch GitHub GraphQL ─�
                                                        commit to your profile repo
 ```
 
-- **Pure TypeScript, 3 runtime dependencies** (`zod`, `yaml`, `simple-icons`).
+- **Pure TypeScript, 4 runtime dependencies** (`zod`, `yaml`, `simple-icons`, `opentype.js`).
+- Display text is converted to **vector outlines** at build time, because GitHub's image proxy blocks web fonts.
 - Scenes use a **seeded PRNG**, so unchanged data produces byte-identical SVGs and no noisy commits.
 - Animations use CSS keyframes and SMIL only, which are the techniques that survive GitHub's image proxy.
 
@@ -235,4 +236,4 @@ New themes, scenes and cards are very welcome. Read **[CONTRIBUTING.md](CONTRIBU
 
 ## 📄 License
 
-[MIT](LICENSE) © einfachlucaa. Brand icons are provided by [simple-icons](https://github.com/simple-icons/simple-icons) (CC0); all trademarks belong to their respective owners.
+[MIT](LICENSE) © einfachlucaa. Third-party assets: full-color logos from [devicon](https://github.com/devicons/devicon) (MIT, see `icons/devicon/LICENSE`), brand icons from [simple-icons](https://github.com/simple-icons/simple-icons) (CC0), fonts under the SIL Open Font License (see `fonts/`). All trademarks belong to their respective owners.

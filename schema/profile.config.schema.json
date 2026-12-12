@@ -86,6 +86,19 @@
       },
       "additionalProperties": false
     },
+    "font": {
+      "default": "space-grotesk",
+      "description": "Display font for the banner name, section headings and stack group labels",
+      "type": "string",
+      "enum": [
+        "system",
+        "orbitron",
+        "space-grotesk",
+        "chakra-petch",
+        "unbounded",
+        "sora"
+      ]
+    },
     "animations": {
       "default": true,
       "type": "boolean"
@@ -254,6 +267,7 @@
     "stack": {
       "default": {
         "title": "Tech Stack",
+        "logos": "color",
         "size": 56,
         "labels": true,
         "groups": []
@@ -272,6 +286,15 @@
             "tiles",
             "icons",
             "pills"
+          ]
+        },
+        "logos": {
+          "default": "color",
+          "description": "color = official full-color logos where available, mono = single-color brand icons",
+          "type": "string",
+          "enum": [
+            "color",
+            "mono"
           ]
         },
         "size": {

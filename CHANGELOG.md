@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-12
+
+### Added
+
+- Official full-color tech logos (650+, devicon) with automatic fallback for dark logos (`stack.logos: color | mono`).
+- Custom display fonts (`font: orbitron | space-grotesk | chakra-petch | unbounded | sora | system`), rendered as vector outlines.
+- Styled group labels above tech-stack groups.
+
 ## [1.1.0] - 2026-12-12
 
 ### Added

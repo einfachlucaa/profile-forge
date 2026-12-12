@@ -134,7 +134,10 @@ export const configSchema = z
         location: shortText(40).optional(),
         roles: z.array(shortText(40)).max(8).default([]),
         avatar: z.boolean().default(true),
-        stats: z.boolean().default(true).describe('Show the stats panel inside the banner'),
+        stats: z
+          .union([z.boolean(), z.array(z.enum(STAT_NAMES)).min(1).max(4)])
+          .default(true)
+          .describe('Show the stats panel inside the banner (true/false or up to 4 stat names)'),
       })
       .strict()
       .default({ greeting: "Hi, I'm", roles: [], avatar: true, stats: true }),

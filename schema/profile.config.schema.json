@@ -163,8 +163,32 @@
         },
         "stats": {
           "default": true,
-          "description": "Show the stats panel inside the banner",
-          "type": "boolean"
+          "description": "Show the stats panel inside the banner (true/false or up to 4 stat names)",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "minItems": 1,
+              "maxItems": 4,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "stars",
+                  "commits",
+                  "prs",
+                  "issues",
+                  "reviews",
+                  "repos",
+                  "followers",
+                  "contributions",
+                  "contributedTo",
+                  "streak"
+                ]
+              }
+            }
+          ]
         }
       },
       "additionalProperties": false

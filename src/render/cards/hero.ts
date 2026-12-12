@@ -1,5 +1,6 @@
 import type { ProfileData } from '../../github/types.js';
-import type { ProfileConfig } from '../../config/schema.js';
+import type { ProfileConfig, StatName } from '../../config/schema.js';
+import { STAT_META } from './stats.js';
 import { renderScene } from '../scenes/index.js';
 import { svgDocument, uiIcon, entranceCss, delay, type RenderContext } from '../svg.js';
 import { escapeXml } from '../../util/xml.js';
@@ -17,13 +18,13 @@ interface HeroStat {
   label: string;
 }
 
-function heroStats(data: ProfileData): HeroStat[] {
-  return [
-    { icon: 'star', value: compactNumber(data.totalStars), label: 'Stars earned' },
-    { icon: 'commit', value: compactNumber(data.commits), label: 'Commits this year' },
-    { icon: 'pr', value: compactNumber(data.prs), label: 'Pull requests' },
-    { icon: 'flame', value: compactNumber(data.contributions), label: 'Contributions this year' },
-  ];
+const DEFAULT_HERO_STATS: StatName[] = ['stars', 'commits', 'prs', 'contributions'];
+
+function heroStats(data: ProfileData, names: StatName[]): HeroStat[] {
+  return names.map((name) => {
+    const meta = STAT_META[name];
+    return { icon: meta.icon, value: compactNumber(meta.value(data)), label: meta.label };
+  });
 }
 
 /** The animated banner at the top of the profile. */
@@ -44,7 +45,8 @@ export function renderHero(ctx: RenderContext, config: ProfileConfig, data: Prof
 
   const hasAvatar = p.avatar && Boolean(data.avatarDataUri);
   const textX = hasAvatar ? 290 : 72;
-  const showStats = p.stats;
+  const showStats = p.stats !== false;
+  const statNames = Array.isArray(p.stats) ? p.stats : DEFAULT_HERO_STATS;
   const textMaxW = (showStats ? 800 : W - 80) - textX;
   const name = p.name || data.name || data.login;
 
@@ -116,7 +118,7 @@ export function renderHero(ctx: RenderContext, config: ProfileConfig, data: Prof
   if (location) chip('pin', location, 1);
 
   // Stats panel on the right.
-  const stats = heroStats(data);
+  const stats = heroStats(data, statNames);
   const panelX = 850;
   const panelY = 52;
   const panelW = 300;

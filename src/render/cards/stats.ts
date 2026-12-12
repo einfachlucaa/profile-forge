@@ -9,7 +9,7 @@ import type { UiIconName } from '../icons.js';
 export const STATS_WIDTH = 590;
 export const STATS_HEIGHT = 270;
 
-const STAT_META: Record<
+export const STAT_META: Record<
   StatName,
   { icon: UiIconName; label: string; value: (d: ProfileData) => number }
 > = {

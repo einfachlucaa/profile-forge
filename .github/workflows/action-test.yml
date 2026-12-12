@@ -1,0 +1,29 @@
+name: Action self-test
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['action.yml', 'src/**', 'package*.json']
+
+permissions:
+  contents: read
+
+jobs:
+  run-action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Prepare a throw-away profile
+        run: |
+          mkdir -p .action-test
+          sed 's/^username: .*/username: ${{ github.repository_owner }}/' examples/starter.config.yml > .action-test/profile.config.yml
+      - name: Run profile-forge (no commit)
+        uses: ./
+        with:
+          config: .action-test/profile.config.yml
+          commit: 'false'
+      - name: Verify output
+        run: |
+          test -s README.md
+          test -s profile-forge/hero.svg
+          test -s profile-forge/snake.svg

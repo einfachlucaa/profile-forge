@@ -1,0 +1,79 @@
+# Real-world example: the profile of the author (https://github.com/einfachlucaa)
+username: einfachlucaa
+template: aurora
+theme: frost
+
+profile:
+  name: Luca
+  greeting: "Hey there, I'm"
+  title: Backend Engineer · Server Architecture
+  tagline: Building scalable backend services, custom server logic and performance-oriented systems.
+  location: Germany
+  roles:
+    - Backend Engineer
+    - Server Architect
+    - Plugin Developer
+    - FiveM & Lua Developer
+
+about:
+  title: About me
+  text: |
+    I'm a **German backend-focused developer** with early exposure to **server architecture and distributed systems**.
+    My focus is on building **scalable backend services, custom server logic and performance-oriented systems**.
+
+    I value **clean architecture, performance and maintainability** in every system I build.
+  highlights:
+    - "**Backend system design & architecture**"
+    - "**Server-side development & infrastructure**"
+    - "**Database-driven applications** (SQL / NoSQL)"
+    - "**Custom tooling and plugin development**"
+
+stack:
+  title: Tech Stack
+  groups:
+    - name: Languages
+      items:
+        - { icon: openjdk, label: Java }
+        - typescript
+        - javascript
+        - python
+        - csharp
+        - rust
+        - lua
+    - name: Runtime & Frameworks
+      items: [nodedotjs, express, nextdotjs]
+    - name: Build & Data
+      items: [gradle, apachemaven, mongodb, mariadb]
+    - name: Web Layer
+      items: [html5, css]
+    - name: Tooling & IDEs
+      items: [vscode, intellijidea, rider, webstorm]
+
+projects:
+  title: Featured Projects
+  repos:
+    - profile-forge
+    - ElectronStudios/electron-client-info
+  auto: 2
+
+focus:
+  title: Current Focus
+  items:
+    - label: Focus
+      value: FiveM (Lua / JS)
+    - label: Learning
+      value: Backend logic, API integration & scalable systems
+    - label: Status
+      value: Looking for projects and teams where I can contribute and learn
+    - label: Passion
+      value: Backend-heavy roles and game system optimization
+  note: |
+    💬 **Let's build something great together!** Feel free to reach out if you have a challenging project or need a motivated developer.
+
+socials:
+  - icon: github
+    label: einfachlucaa
+    url: https://github.com/einfachlucaa
+
+footer:
+  text: Thanks for visiting - have a great day!

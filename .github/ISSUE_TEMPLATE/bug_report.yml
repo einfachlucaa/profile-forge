@@ -1,0 +1,27 @@
+name: Bug report
+description: Something renders wrong or the action fails
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include screenshots of the rendered card if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Your profile.config.yml
+      description: Remove anything private.
+      render: yaml
+  - type: textarea
+    id: logs
+    attributes:
+      label: Action log output
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: profile-forge version
+      placeholder: v1.0.0

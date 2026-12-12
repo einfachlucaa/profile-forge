@@ -1,0 +1,88 @@
+name: 'profile-forge'
+description: 'Generate a stunning, self-hosted GitHub profile README (animated banner, stat cards, linked tech-stack logos) from one YAML file.'
+author: 'einfachlucaa'
+branding:
+  icon: 'star'
+  color: 'blue'
+
+inputs:
+  config:
+    description: 'Path to the configuration file, relative to the repository root.'
+    required: false
+    default: 'profile.config.yml'
+  token:
+    description: 'Token used to read your GitHub data. The default GITHUB_TOKEN works; a PAT with read:user adds private contribution counts.'
+    required: false
+    default: ${{ github.token }}
+  snake:
+    description: 'Generate the contribution snake (Platane/snk) when the snake section is enabled.'
+    required: false
+    default: 'true'
+  commit:
+    description: 'Commit and push the generated files.'
+    required: false
+    default: 'true'
+  commit_message:
+    description: 'Commit message used for generated changes.'
+    required: false
+    default: 'chore(profile): regenerate profile README [skip ci]'
+
+outputs:
+  changed:
+    description: '"true" when generated files changed and were committed.'
+    value: ${{ steps.commit.outputs.changed }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v7
+      with:
+        node-version: 24
+
+    - name: Install profile-forge
+      shell: bash
+      run: |
+        npm ci --no-audit --no-fund --prefix "$GITHUB_ACTION_PATH"
+        npm run build --prefix "$GITHUB_ACTION_PATH"
+
+    - name: Render README and assets
+      id: forge
+      shell: bash
+      env:
+        PROFILE_FORGE_TOKEN: ${{ inputs.token }}
+        INPUT_CONFIG: ${{ inputs.config }}
+      run: node "$GITHUB_ACTION_PATH/dist/cli.js" --config "$INPUT_CONFIG" --root "$GITHUB_WORKSPACE"
+
+    - name: Generate contribution snake
+      if: ${{ steps.forge.outputs.snake == 'true' && inputs.snake == 'true' }}
+      uses: Platane/snk/svg-only@v3
+      with:
+        github_user_name: ${{ steps.forge.outputs.username }}
+        github_token: ${{ inputs.token }}
+        outputs: ${{ steps.forge.outputs.snake_outputs }}
+
+    - name: Commit changes
+      id: commit
+      if: ${{ inputs.commit == 'true' }}
+      shell: bash
+      env:
+        COMMIT_MESSAGE: ${{ inputs.commit_message }}
+        README_PATH: ${{ steps.forge.outputs.readme }}
+        ASSETS_PATH: ${{ steps.forge.outputs.assets }}
+      run: |
+        cd "$GITHUB_WORKSPACE"
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        paths=("$README_PATH" "$ASSETS_PATH")
+        backup="${README_PATH%.md}.backup.md"
+        [ -f "$backup" ] && paths+=("$backup")
+        git add -A -- "${paths[@]}"
+        if git diff --cached --quiet; then
+          echo "No changes to commit."
+          echo "changed=false" >> "$GITHUB_OUTPUT"
+        else
+          git commit -m "$COMMIT_MESSAGE"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+        fi

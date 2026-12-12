@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/einfachlucaa/profile-forge/main/schema/profile.config.schema.json
+#
+# profile-forge configuration
+# Docs: https://github.com/einfachlucaa/profile-forge/blob/main/docs/configuration.md
+#
+# Edit this file, commit it, and the "Forge profile" workflow regenerates your
+# README and all images. Do not edit README.md by hand - it gets overwritten.
+
+username: your-github-username
+
+# Layout: aurora | terminal | minimal | showcase
+template: aurora
+
+# Palette + animated background: midnight | frost | aurora | synthwave | ocean |
+# ember | matrix | nebula | mono | paper
+theme: midnight
+
+# Optional: override the background scene of the theme
+# scene: starfield   # starfield | aurora | mountains | synthwave | ocean | matrix | embers | nebula | mesh | grid | none
+
+# Optional: override single colors of the theme
+# colors:
+#   accent: "#4c8dff"
+
+animations: true
+radius: 18
+
+profile:
+  name: Your Name
+  greeting: "Hi, I'm"
+  title: Software Engineer
+  tagline: I build fast, reliable software and enjoy turning complex problems into simple tools.
+  location: Earth
+  roles:
+    - Backend Developer
+    - Open Source Enthusiast
+    - Coffee-driven Engineer
+  avatar: true
+
+about:
+  title: About me
+  text: |
+    I'm a developer who loves **clean architecture**, performance and great developer experience.
+  highlights:
+    - Building scalable backend services
+    - Designing clean, maintainable APIs
+    - Automating everything with CI/CD
+
+stack:
+  title: Tech Stack
+  # style: tiles   # tiles | icons | pills (defaults to the template's style)
+  labels: true
+  size: 56
+  groups:
+    - name: Languages
+      items: [typescript, javascript, python, go]
+    - name: Frameworks & Tools
+      items: [nodedotjs, react, docker, git]
+    # Items can also be objects:
+    # - icon: openjdk
+    #   label: Java
+    #   url: https://openjdk.org
+
+stats:
+  title: GitHub Stats
+  show: [stars, commits, prs, issues, contributedTo, streak]
+  languages:
+    enabled: true
+    count: 6
+    exclude: []
+
+projects:
+  title: Featured Projects
+  repos: []   # e.g. [my-cool-project, some-org/another-project]
+  auto: 4     # fill up with your most starred repositories
+
+focus:
+  title: Current Focus
+  items:
+    - label: Working on
+      value: Something awesome
+    - label: Learning
+      value: Rust and distributed systems
+
+socials:
+  - icon: github
+    label: GitHub
+    url: https://github.com/your-github-username
+
+snake:
+  enabled: true
+  title: Contribution Snake
+
+footer:
+  text: Thanks for stopping by!
+  credit: true

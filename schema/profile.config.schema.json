@@ -1,0 +1,607 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "username": {
+      "type": "string",
+      "pattern": "^[a-zA-Z\\d](?:[a-zA-Z\\d]|-(?=[a-zA-Z\\d])){0,38}$"
+    },
+    "template": {
+      "default": "aurora",
+      "type": "string",
+      "enum": [
+        "aurora",
+        "terminal",
+        "minimal",
+        "showcase"
+      ]
+    },
+    "theme": {
+      "default": "midnight",
+      "type": "string",
+      "enum": [
+        "midnight",
+        "frost",
+        "aurora",
+        "synthwave",
+        "ocean",
+        "ember",
+        "matrix",
+        "nebula",
+        "mono",
+        "paper"
+      ]
+    },
+    "scene": {
+      "description": "Override the background scene of the theme",
+      "type": "string",
+      "enum": [
+        "starfield",
+        "aurora",
+        "mountains",
+        "synthwave",
+        "ocean",
+        "matrix",
+        "embers",
+        "nebula",
+        "mesh",
+        "grid",
+        "none"
+      ]
+    },
+    "colors": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "bg": {
+          "type": "string"
+        },
+        "bgAlt": {
+          "type": "string"
+        },
+        "surface": {
+          "type": "string"
+        },
+        "border": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "muted": {
+          "type": "string"
+        },
+        "accent": {
+          "type": "string"
+        },
+        "accent2": {
+          "type": "string"
+        },
+        "accent3": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "animations": {
+      "default": true,
+      "type": "boolean"
+    },
+    "radius": {
+      "default": 18,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 32
+    },
+    "output": {
+      "default": {
+        "readme": "README.md",
+        "assets": "profile-forge"
+      },
+      "type": "object",
+      "properties": {
+        "readme": {
+          "default": "README.md",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "assets": {
+          "default": "profile-forge",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile": {
+      "default": {
+        "greeting": "Hi, I'm",
+        "roles": [],
+        "avatar": true,
+        "stats": true
+      },
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "greeting": {
+          "default": "Hi, I'm",
+          "type": "string",
+          "maxLength": 40
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 110
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "roles": {
+          "default": [],
+          "maxItems": 8,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "avatar": {
+          "default": true,
+          "type": "boolean"
+        },
+        "stats": {
+          "default": true,
+          "description": "Show the stats panel inside the banner",
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "about": {
+      "default": {
+        "title": "About me",
+        "text": "",
+        "highlights": [],
+        "terminal": []
+      },
+      "type": "object",
+      "properties": {
+        "title": {
+          "default": "About me",
+          "type": "string",
+          "maxLength": 40
+        },
+        "text": {
+          "default": "",
+          "type": "string",
+          "maxLength": 4000
+        },
+        "highlights": {
+          "default": [],
+          "maxItems": 12,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 140
+          }
+        },
+        "terminal": {
+          "default": [],
+          "maxItems": 6,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "command": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "output": {
+                "maxItems": 6,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 90
+                }
+              }
+            },
+            "required": [
+              "command",
+              "output"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "stack": {
+      "default": {
+        "title": "Tech Stack",
+        "size": 56,
+        "labels": true,
+        "groups": []
+      },
+      "type": "object",
+      "properties": {
+        "title": {
+          "default": "Tech Stack",
+          "type": "string",
+          "maxLength": 40
+        },
+        "style": {
+          "description": "Defaults to the style preferred by the chosen template",
+          "type": "string",
+          "enum": [
+            "tiles",
+            "icons",
+            "pills"
+          ]
+        },
+        "size": {
+          "default": 56,
+          "type": "integer",
+          "minimum": 32,
+          "maximum": 96
+        },
+        "labels": {
+          "default": true,
+          "type": "boolean"
+        },
+        "groups": {
+          "default": [],
+          "maxItems": 12,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "items": {
+                "minItems": 1,
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 40
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "icon": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40,
+                          "description": "simple-icons slug or alias, e.g. \"openjdk\" or \"java\""
+                        },
+                        "label": {
+                          "type": "string",
+                          "maxLength": 28
+                        },
+                        "url": {
+                          "type": "string"
+                        },
+                        "color": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "icon"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              }
+            },
+            "required": [
+              "name",
+              "items"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "stats": {
+      "default": {
+        "title": "GitHub Stats",
+        "show": [
+          "stars",
+          "commits",
+          "prs",
+          "issues",
+          "contributedTo",
+          "streak"
+        ],
+        "languages": {
+          "enabled": true,
+          "count": 6,
+          "exclude": []
+        },
+        "includeForks": false
+      },
+      "type": "object",
+      "properties": {
+        "title": {
+          "default": "GitHub Stats",
+          "type": "string",
+          "maxLength": 40
+        },
+        "show": {
+          "default": [
+            "stars",
+            "commits",
+            "prs",
+            "issues",
+            "contributedTo",
+            "streak"
+          ],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "stars",
+              "commits",
+              "prs",
+              "issues",
+              "reviews",
+              "repos",
+              "followers",
+              "contributions",
+              "contributedTo",
+              "streak"
+            ]
+          }
+        },
+        "languages": {
+          "default": {
+            "enabled": true,
+            "count": 6,
+            "exclude": []
+          },
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "default": true,
+              "type": "boolean"
+            },
+            "count": {
+              "default": 6,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "exclude": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 40
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "includeForks": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "projects": {
+      "default": {
+        "title": "Featured Projects",
+        "repos": [],
+        "auto": 4
+      },
+      "type": "object",
+      "properties": {
+        "title": {
+          "default": "Featured Projects",
+          "type": "string",
+          "maxLength": 40
+        },
+        "repos": {
+          "default": [],
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[\\w.-]+(\\/[\\w.-]+)?$"
+          }
+        },
+        "auto": {
+          "default": 4,
+          "description": "Fill up with your top starred repositories",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        }
+      },
+      "additionalProperties": false
+    },
+    "focus": {
+      "default": {
+        "title": "Current Focus",
+        "items": [],
+        "note": ""
+      },
+      "type": "object",
+      "properties": {
+        "title": {
+          "default": "Current Focus",
+          "type": "string",
+          "maxLength": 40
+        },
+        "items": {
+          "default": [],
+          "maxItems": 8,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "maxLength": 30
+              },
+              "value": {
+                "type": "string",
+                "maxLength": 140
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "note": {
+          "default": "",
+          "type": "string",
+          "maxLength": 1000
+        }
+      },
+      "additionalProperties": false
+    },
+    "socials": {
+      "default": [],
+      "maxItems": 12,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "icon": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "simple-icons slug, e.g. github, discord, x, youtube"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 32
+          },
+          "url": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "icon",
+          "label",
+          "url"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "snake": {
+      "default": {
+        "enabled": true,
+        "title": "Contribution Snake"
+      },
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "title": {
+          "default": "Contribution Snake",
+          "type": "string",
+          "maxLength": 40
+        }
+      },
+      "additionalProperties": false
+    },
+    "custom": {
+      "default": [],
+      "maxItems": 6,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "markdown": {
+            "type": "string",
+            "maxLength": 6000
+          }
+        },
+        "required": [
+          "title",
+          "markdown"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "footer": {
+      "default": {
+        "text": "",
+        "credit": true
+      },
+      "type": "object",
+      "properties": {
+        "text": {
+          "default": "",
+          "type": "string",
+          "maxLength": 120
+        },
+        "credit": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "sections": {
+      "description": "Order and selection of sections. Defaults to the order of the chosen template.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "hero",
+          "about",
+          "stack",
+          "stats",
+          "activity",
+          "projects",
+          "focus",
+          "snake",
+          "socials",
+          "custom",
+          "footer"
+        ]
+      }
+    }
+  },
+  "required": [
+    "username"
+  ],
+  "additionalProperties": false,
+  "$id": "https://raw.githubusercontent.com/einfachlucaa/profile-forge/main/schema/profile.config.schema.json",
+  "title": "profile-forge configuration"
+}

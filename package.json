@@ -1,0 +1,60 @@
+{
+  "name": "profile-forge",
+  "version": "1.0.0",
+  "description": "Forge a stunning, fully self-hosted GitHub profile README: animated banners, stat cards, linked tech-stack icons, themes and templates, generated from a single YAML file.",
+  "type": "module",
+  "license": "MIT",
+  "author": "einfachlucaa",
+  "homepage": "https://github.com/einfachlucaa/profile-forge#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/einfachlucaa/profile-forge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/einfachlucaa/profile-forge/issues"
+  },
+  "keywords": [
+    "github-profile",
+    "profile-readme",
+    "readme-generator",
+    "github-readme-stats",
+    "svg",
+    "github-action",
+    "readme-template"
+  ],
+  "bin": {
+    "profile-forge": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "schema",
+    "examples/starter.config.yml"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "schema": "node scripts/build-schema.mjs",
+    "previews": "node scripts/build-previews.mjs",
+    "generate": "node dist/cli.js",
+    "check": "npm run typecheck && npm run format:check && npm test",
+    "preview": "node scripts/preview.mjs"
+  },
+  "dependencies": {
+    "simple-icons": "16.40.0",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "marked": "^18.4.1",
+    "prettier": "^3.10.2",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

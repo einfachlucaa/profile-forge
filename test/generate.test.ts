@@ -74,6 +74,21 @@ describe('generate', () => {
     }
   });
 
+  it('lets the banner show custom stats or none', () => {
+    const custom = generate(
+      parseConfig({ ...base, sections: ['hero'], profile: { stats: ['followers', 'repos'] } }),
+      sampleProfile('octocat'),
+    ).files.get('profile-forge/hero.svg')!;
+    expect(custom).toContain('Followers');
+    expect(custom).toContain('Public repositories');
+    expect(custom).not.toContain('Total stars');
+    const none = generate(
+      parseConfig({ ...base, sections: ['hero'], profile: { stats: false } }),
+      sampleProfile('octocat'),
+    ).files.get('profile-forge/hero.svg')!;
+    expect(none).not.toContain('Followers');
+  });
+
   it('is deterministic', () => {
     const config = parseConfig(base);
     const a = generate(config, sampleProfile('octocat'));

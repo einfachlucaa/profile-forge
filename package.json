@@ -1,6 +1,6 @@
 {
   "name": "profile-forge",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Forge a stunning, fully self-hosted GitHub profile README: animated banners, stat cards, linked tech-stack icons, themes and templates, generated from a single YAML file.",
   "type": "module",
   "license": "MIT",

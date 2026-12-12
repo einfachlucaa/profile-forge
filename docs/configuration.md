@@ -25,16 +25,16 @@ profile-forge is configured through a single YAML file, `profile.config.yml`, in
 
 ## `profile` (banner)
 
-| Key        | Default              | Description                                                 |
-| :--------- | :------------------- | :---------------------------------------------------------- |
-| `name`     | your GitHub name     | Big headline in the banner.                                 |
-| `greeting` | `Hi, I'm`            | Small line above the name.                                  |
-| `title`    | –                    | Subtitle, e.g. `Backend Engineer`.                          |
-| `tagline`  | your GitHub bio      | One or two sentences (wrapped to two lines).                |
-| `location` | your GitHub location | Shown as a chip.                                            |
-| `roles`    | `[]`                 | Up to 8 short phrases that are typed out one after another. |
-| `avatar`   | `true`               | Embed your avatar (downloaded once per run and inlined).    |
-| `stats`    | `true`               | Show the stats panel on the right side of the banner.       |
+| Key        | Default              | Description                                                                                                                                                                   |
+| :--------- | :------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`     | your GitHub name     | Big headline in the banner.                                                                                                                                                   |
+| `greeting` | `Hi, I'm`            | Small line above the name.                                                                                                                                                    |
+| `title`    | –                    | Subtitle, e.g. `Backend Engineer`.                                                                                                                                            |
+| `tagline`  | your GitHub bio      | One or two sentences (wrapped to two lines).                                                                                                                                  |
+| `location` | your GitHub location | Shown as a chip.                                                                                                                                                              |
+| `roles`    | `[]`                 | Up to 8 short phrases that are typed out one after another.                                                                                                                   |
+| `avatar`   | `true`               | Embed your avatar (downloaded once per run and inlined).                                                                                                                      |
+| `stats`    | `true`               | Stats panel on the right side of the banner: `true`, `false` or a list of up to 4 stat names (see [`stats.show`](#stats)), e.g. `[contributions, commits, repos, followers]`. |
 
 ## `about`
 

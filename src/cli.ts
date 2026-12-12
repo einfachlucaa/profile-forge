@@ -17,6 +17,8 @@ import { sampleProfile } from './github/sample.js';
 import { generate, README_MARKER } from './generate.js';
 import type { ProfileData } from './github/types.js';
 
+const PLACEHOLDER_USERNAME = 'your-github-username';
+
 const HELP = `profile-forge - forge a stunning GitHub profile README
 
 Usage:
@@ -84,6 +86,12 @@ async function runGenerate(options: {
 }) {
   const root = resolve(options.root);
   const config = await loadConfig(resolve(root, options.config));
+  // Template repositories ship with a placeholder: fall back to the repository owner.
+  const owner = process.env.GITHUB_REPOSITORY_OWNER;
+  if (config.username === PLACEHOLDER_USERNAME && owner) {
+    console.log(`ℹ Using repository owner "${owner}" as username (placeholder found in config).`);
+    config.username = owner;
+  }
   const token =
     process.env.PROFILE_FORGE_TOKEN || process.env.GITHUB_TOKEN || process.env.INPUT_TOKEN;
 
